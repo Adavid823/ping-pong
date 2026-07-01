@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ping Pong Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu Page -->
+  <div id="menuPage" class="menu-page">
+    <h1 class="game-title">🏓 PING PONG</h1>
+    <div class="menu-options">
+      <h2>Select Game Mode</h2>
+      <button class="menu-btn" id="vsComputerBtn">🤖 Play vs Computer</button>
+      <button class="menu-btn" id="vsPlayerBtn">👥 Two Players</button>
+      
+      <div id="difficultySection" class="difficulty-section">
+        <h3>Select Difficulty</h3>
+        <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+      </div>
+      
+      <button class="start-btn" id="startGameBtn">▶ START GAME</button>
+    </div>
+  </div>
+
+  <!-- Game Page -->
+  <div id="gamePage" class="game-page" style="display: none;">
+    <div class="game-header">
+      <button class="back-btn" id="backToMenuBtn">← Back to Menu</button>
+      <div class="game-info">
+        <span id="gameModeDisplay"></span>
+        <span id="difficultyDisplay"></span>
+      </div>
+      <div class="timer-display">
+        <span>⏱️ Time: </span>
+        <span id="timerDisplay">1:00</span>
+      </div>
+    </div>
+    <div class="scoreboard">
+      <div class="score-item">
+        <span class="player-label" id="leftPlayerLabel">Player 1</span>
+        <span id="leftScore">0</span>
+      </div>
+      <span class="score-divider">:</span>
+      <div class="score-item">
+        <span id="rightScore">0</span>
+        <span class="player-label" id="rightPlayerLabel">Player 2</span>
+      </div>
+    </div>
+    <canvas id="pong" width="800" height="400"></canvas>
+    <div class="controls-info">
+      <p><strong>Player 1:</strong> W / S keys</p>
+      <p><strong>Player 2:</strong> ↑ / ↓ arrow keys</p>
+      <p><strong>Mobile:</strong> Touch left/right side of screen to control paddles</p>
+    </div>
+
+    <!-- Result Popup -->
+    <div id="resultPopup" class="result-popup" style="display: none;">
+      <div class="result-popup-content">
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <p id="resultScore" class="result-score"></p>
+        <div class="result-buttons">
+          <button class="result-btn play-again-btn" id="playAgainBtn">▶ Play Again</button>
+          <button class="result-btn result-menu-btn" id="resultMenuBtn">← Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
